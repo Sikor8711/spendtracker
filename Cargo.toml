@@ -13,14 +13,37 @@ axum = { version = "0.8.0", optional = true }
 console_error_panic_hook = { version = "0.1", optional = true }
 leptos_axum = { version = "0.8.0", optional = true }
 leptos_meta = { version = "0.8.0" }
-tokio = { version = "1", features = ["rt-multi-thread"], optional = true }
+tokio = { version = "1", features = ["full"], optional = true }
 wasm-bindgen = { version = "0.2.106", optional = true }
+tower-sessions = { version = "0.14", optional = true }
+rand = { version = "0.10.1", optional = true }
+lettre = { version = "0.11.21", optional = true }
+hex = { version = "0.4.3", optional = true }
+tower-sessions-sqlx-store = { version = "0.15.0", features = [
+  "sqlite",
+], optional = true }
+sqlx = { version = "0.8.6", features = [
+  "runtime-tokio",
+  "sqlite",
+], optional = true }
+serde = { version = "1.0.228", optional = true }
+serde_json = { version = "1.0.149", optional = true }
+time = { version = "0.3.47", optional = true }
 
 [features]
 hydrate = ["leptos/hydrate", "dep:console_error_panic_hook", "dep:wasm-bindgen"]
 ssr = [
+  "dep:tower-sessions-sqlx-store",
   "dep:axum",
+  "dep:time",
+  "dep:serde",
+  "dep:serde_json",
+  "dep:hex",
+  "dep:rand",
+  "dep:sqlx",
+  "dep:lettre",
   "dep:tokio",
+  "dep:tower-sessions",
   "dep:leptos_axum",
   "leptos/ssr",
   "leptos_meta/ssr",
